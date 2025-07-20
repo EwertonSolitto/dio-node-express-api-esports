@@ -1,0 +1,85 @@
+### Get all Players
+GET http://localhost:3333/api/players
+
+### Get Player by id
+
+GET http://localhost:3333/api/players/34
+
+### Get Players by country
+
+GET http://localhost:3333/api/players/country/brazil
+
+### Create Player
+
+POST http://localhost:3333/api/players/register
+content-type: application/json
+
+{
+  "name": "Faker",
+  "game": "League of Legends",
+  "team": "T1",
+  "country": "South Korea"
+}
+
+### Delete Player
+
+DELETE http://localhost:3333/api/players/34
+
+### Update Player
+
+PATCH http://localhost:3333/api/players/34
+content-type: application/json
+
+{
+  "name": "Faker",
+  "game": "League of Legends",
+  "team": "T1",
+  "country": "South Korea"
+}
+
+
+
+
+
+### Get all Teams
+GET http://localhost:3333/api/teams
+
+### Get Teams by id
+
+GET http://localhost:3333/api/teams/34
+
+### Get Teams by country
+
+GET http://localhost:3333/api/teams/country/brazil
+
+### Create Team
+
+POST http://localhost:3333/api/teams/register
+content-type: application/json
+
+{
+  "id": 25,
+  "name": "FURIA Esports",
+  "country": "Brazil",
+  "games": [
+    "Counter-Strike 2"
+  ]
+}
+
+### Delete Team
+
+DELETE http://localhost:3333/api/teams/34
+
+### Update Team
+
+PATCH http://localhost:3333/api/teams/35
+content-type: application/json
+
+{
+  "id": 25,
+  "name": "FURIA Esports",
+  "country": "Brazil",
+  "games": [
+    "Counter-Strike 2"
+  ]
+}
