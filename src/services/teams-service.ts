@@ -1,6 +1,6 @@
 import { HttpResponse } from "../models/http-response"
 import { TeamBaseModel, TeamModel, TeamModelKeys } from "../models/team-models"
-import { createTeamRepository, getAllTeamsRepository } from "../repositories/teams-repository"
+import { getAllTeamsRepository } from "../repositories/teams-repository"
 import { StatusCode } from "../utils/status-code"
 
 export const getAllTeamsService = async (): Promise<HttpResponse<TeamModel[]>> => {
@@ -31,7 +31,16 @@ export const getTeamsByNameService = async (name: string, searchValue: TeamModel
 
 export const createTeamService = async (team: TeamBaseModel): Promise<HttpResponse<string>> => {
   if(Object.keys(team).length === 4 && team.country.length > 0 && team.games.length > 0 && team.name.length > 0) {
-    return { statusCode: await createTeamRepository(team), data: "Team created!"}
+    const allTeams = await getAllTeamsRepository()
+
+    allTeams.push({
+      id: allTeams[allTeams.length - 1].id + 1,
+      name: team.name,
+      country: team.country,
+      games: team.games,
+    })
+    
+    return { statusCode: StatusCode.Created, data: "Team created!"}
   }
 
   return { statusCode: StatusCode.BadRequest, data: "Bad Request" }

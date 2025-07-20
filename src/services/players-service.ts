@@ -1,6 +1,6 @@
 import { HttpResponse } from "../models/http-response"
 import { PlayerBaseModel, PlayerModel, PlayerModelKeys } from "../models/player-models"
-import { createPlayerRepository, getAllPlayersRepository } from "../repositories/players-repository"
+import { getAllPlayersRepository } from "../repositories/players-repository"
 import { StatusCode } from "../utils/status-code"
 
 export const getAllPlayersService = async (): Promise<HttpResponse<PlayerModel[]>> => {
@@ -31,7 +31,17 @@ export const getPlayersByNameService = async (name: string, searchValue: PlayerM
 
 export const createPlayerService = async (player: PlayerBaseModel): Promise<HttpResponse<string>> => {
   if(Object.keys(player).length === 4 && player.country.length > 0 && player.game.length > 0 && player.name.length > 0 && player.team.length > 0) {
-    return { statusCode: await createPlayerRepository(player), data: "Player created!"}
+    const allPlayers = await getAllPlayersRepository()
+
+    allPlayers.push({
+      id: allPlayers[allPlayers.length - 1].id + 1,
+      name: player.name,
+      game: player.game,
+      team: player.team,
+      country: player.country
+    })
+
+    return { statusCode: StatusCode.Created, data: "Player created!"}
   }
 
   return { statusCode: StatusCode.BadRequest, data: "Bad Request" }
