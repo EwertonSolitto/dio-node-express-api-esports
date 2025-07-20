@@ -1,13 +1,13 @@
 import express from 'express'
+import { getPlayersController } from './controllers/players-controller'
+import routes from './routes'
 
 export const createApp = () => {
   const app = express()
 
   app.use(express.json())
 
-  app.get('/', (req, res) => {
-    res.send('Hello World')
-  })
+  app.use('/', routes)
 
   return app
 }
