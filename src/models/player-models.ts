@@ -5,6 +5,8 @@ export type PlayerBaseModel = {
   country: string
 }
 
+export type PlayerModelKeys = 'name' | 'game' | 'team' | 'country'
+
 export interface PlayerModel extends PlayerBaseModel {
   id: number
 }

@@ -1,5 +1,5 @@
 import { HttpResponse } from "../models/http-response"
-import { PlayerBaseModel, PlayerModel } from "../models/player-models"
+import { PlayerBaseModel, PlayerModel, PlayerModelKeys } from "../models/player-models"
 import { createPlayerRepository, getAllPlayersRepository } from "../repositories/players-repository"
 import { StatusCode } from "../utils/status-code"
 
@@ -18,9 +18,9 @@ export const getPlayerByIdService = async (id: number): Promise<HttpResponse<Pla
   return { statusCode: StatusCode.NoContent, data: {} }
 }
 
-export const getPlayersByCountryService = async (country: string): Promise<HttpResponse<PlayerModel[] | {}>> => {
+export const getPlayersByNameService = async (name: string, searchValue: PlayerModelKeys): Promise<HttpResponse<PlayerModel[] | {}>> => {
   const data = await getAllPlayersRepository()
-  const filteredPlayers = data.filter((player) => player.country.toLowerCase().includes(country))
+  const filteredPlayers = data.filter((player) => player[searchValue].toLowerCase().includes(name))
 
   if(filteredPlayers.length > 0) {
     return { statusCode: StatusCode.OK, data: filteredPlayers}  
