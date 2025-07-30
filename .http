@@ -27,7 +27,7 @@ DELETE http://localhost:3333/api/players/34
 
 ### Update Player
 
-PATCH http://localhost:3333/api/players/34
+PUT http://localhost:3333/api/players/34
 content-type: application/json
 
 {
@@ -72,7 +72,7 @@ DELETE http://localhost:3333/api/teams/34
 
 ### Update Team
 
-PATCH http://localhost:3333/api/teams/35
+PUT http://localhost:3333/api/teams/35
 content-type: application/json
 
 {

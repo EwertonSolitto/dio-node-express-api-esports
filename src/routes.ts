@@ -14,7 +14,7 @@ routes.get(`${playerPath}/game/:name`, getPlayersByNameController)
 routes.get(`${playerPath}/team/:name`, getPlayersByNameController)
 routes.post(`${playerPath}/register`, createPlayerController)
 routes.delete(`${playerPath}/:id`, deletePlayerController)
-routes.patch(`${playerPath}/:id`, updatePlayerController)
+routes.put(`${playerPath}/:id`, updatePlayerController)
 
 routes.get(teamPath, getTeamsController)
 routes.get(`${teamPath}/:id`, getTeamByIdController)
@@ -22,6 +22,6 @@ routes.get(`${teamPath}/name/:name`, getTeamsByNameController)
 routes.get(`${teamPath}/country/:name`, getTeamsByNameController)
 routes.post(`${teamPath}/register`, createTeamController)
 routes.delete(`${teamPath}/:id`, deleteTeamController)
-routes.patch(`${teamPath}/:id`, updateTeamController)
+routes.put(`${teamPath}/:id`, updateTeamController)
 
 export default routes
