@@ -3,40 +3,41 @@ GET http://localhost:3333/api/players
 
 ### Get Player by id
 
-GET http://localhost:3333/api/players/34
+GET http://localhost:3333/api/players/10
 
 ### Get Players by country
 
 GET http://localhost:3333/api/players/country/brazil
 
+### Get Players by game
+
+GET http://localhost:3333/api/players/game/counter-strike_2
+
 ### Create Player
 
-POST http://localhost:3333/api/players/register
+POST http://localhost:3333/api/players/register/30
 content-type: application/json
 
 {
-  "name": "Faker",
-  "game": "League of Legends",
-  "team": "T1",
-  "country": "South Korea"
+  "name": "gux",
+  "game": "Counter-Strike 2",
+  "country": "Sweden"
 }
 
 ### Delete Player
 
-DELETE http://localhost:3333/api/players/34
+DELETE http://localhost:3333/api/players/52
 
 ### Update Player
 
-PUT http://localhost:3333/api/players/34
+PUT http://localhost:3333/api/players/69
 content-type: application/json
 
 {
-  "name": "Faker",
-  "game": "League of Legends",
-  "team": "T1",
-  "country": "South Korea"
+  "name": "Quinn",
+  "game": "Valorant",
+  "country": "USA"
 }
-
 
 
 
@@ -46,11 +47,11 @@ GET http://localhost:3333/api/teams
 
 ### Get Teams by id
 
-GET http://localhost:3333/api/teams/34
+GET http://localhost:3333/api/teams/10
 
 ### Get Teams by country
 
-GET http://localhost:3333/api/teams/country/brazil
+GET http://localhost:3333/api/teams/country/south_korea
 
 ### Create Team
 
@@ -58,27 +59,23 @@ POST http://localhost:3333/api/teams/register
 content-type: application/json
 
 {
-  "id": 25,
-  "name": "FURIA Esports",
-  "country": "Brazil",
-  "games": [
-    "Counter-Strike 2"
-  ]
+  "name": "G2 Gozen",
+  "country": "Spain",
+  "games": ["Valorant"]
 }
 
 ### Delete Team
 
-DELETE http://localhost:3333/api/teams/34
+DELETE http://localhost:3333/api/teams/15
 
 ### Update Team
 
-PUT http://localhost:3333/api/teams/35
+PUT http://localhost:3333/api/teams/6
 content-type: application/json
 
 {
-  "id": 25,
-  "name": "FURIA Esports",
-  "country": "Brazil",
+  "name": "Luminosity Gaming",
+  "country": "There",
   "games": [
     "Counter-Strike 2"
   ]

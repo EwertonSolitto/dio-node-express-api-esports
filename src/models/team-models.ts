@@ -1,11 +1,9 @@
-export type TeamBaseModel = {
+export type TeamModel = {
   name: string,
   country: string,
   games: string[] 
 }
 
-export type TeamModelKeys = 'name' | 'country'
-
-export interface TeamModel extends TeamBaseModel {
+export interface TeamDatabaseModel extends TeamModel {
   id: number
 }

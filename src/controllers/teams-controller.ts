@@ -1,6 +1,6 @@
 import { Request, Response } from "express"
 import { TeamModelKeys } from "../models/team-models"
-import { createTeamService, deleteTeamService, getAllTeamsService, getTeamByIdService, getTeamsByNameService, updateTeamService } from "../services/teams-service"
+import { createTeamService, deleteTeamService, getAllTeamsService, getTeamByIdService, getTeamsByCountryService, updateTeamService } from "../services/teams-service"
 
 export const getTeamsController = async (req: Request, res: Response) => {
   const { statusCode, data } = await getAllTeamsService()
@@ -15,10 +15,9 @@ export const getTeamByIdController = async (req: Request, res: Response) => {
   res.status(statusCode).json(data)
 }
 
-export const getTeamsByNameController = async (req: Request, res: Response) => {
-  const name = req.params.name
-  const playerSearchKey: TeamModelKeys = req.url.split('/')[3]
-  const { statusCode, data } = await getTeamsByNameService(name, playerSearchKey)
+export const getTeamsByCountryController = async (req: Request, res: Response) => {
+  const country = req.params.name
+  const { statusCode, data } = await getTeamsByCountryService(country)
 
   res.status(statusCode).json(data)
 }

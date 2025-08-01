@@ -1,6 +1,5 @@
 import { Request, Response } from "express"
-import { createPlayerService, deletePlayerService, getAllPlayersService, getPlayerByIdService, getPlayersByNameService, updatePlayerService } from "../services/players-service"
-import { PlayerModelKeys } from "../models/player-models"
+import { createPlayerService, deletePlayerService, getAllPlayersService, getPlayerByIdService, getPlayersByCountryService, getPlayersByGameService, updatePlayerService } from "../services/players-service"
 
 export const getPlayersController = async (req: Request, res: Response) => {
   const { statusCode, data } = await getAllPlayersService()
@@ -15,16 +14,23 @@ export const getPlayerByIdController = async (req: Request, res: Response) => {
   res.status(statusCode).json(data)
 }
 
-export const getPlayersByNameController = async (req: Request, res: Response) => {
-  const name = req.params.name
-  const playerSearchKey: PlayerModelKeys = req.url.split('/')[3]
-  const { statusCode, data } = await getPlayersByNameService(name, playerSearchKey)
+export const getPlayersByCountryController = async (req: Request, res: Response) => {
+  const country = req.params.country
+  const { statusCode, data } = await getPlayersByCountryService(country)
+
+  res.status(statusCode).json(data)
+}
+
+export const getPlayersByGameController = async (req: Request, res: Response) => {
+  const game = req.params.game
+  const { statusCode, data } = await getPlayersByGameService(game)
 
   res.status(statusCode).json(data)
 }
 
 export const createPlayerController = async (req: Request, res: Response) => {
-  const { statusCode, data } = await createPlayerService(req.body)
+  const teamId = req.params.teamid
+  const { statusCode, data } = await createPlayerService(req.body, parseInt(teamId))
   
   res.status(statusCode).json(data)
 }
