@@ -7,7 +7,10 @@
     "dist": "tsup src",
     "dev": "tsx --env-file=.env src/server.ts",
     "dev:watch": "tsx watch --env-file=.env src/server.ts",
-    "start:dist": "npm run dist && node dist/src/index.js"
+    "start:dist": "npm run dist && node dist/src/index.js",
+    "prisma-generate": "npx prisma generate",
+    "prisma-migrate": "npx prisma migrate dev --name create_player_and_team",
+    "prisma-seed": "npx tsx prisma/data/seed.ts"
   },
   "keywords": [],
   "author": "",
@@ -16,11 +19,13 @@
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
+    "prisma": "^6.13.0",
     "tsup": "^8.5.0",
     "tsx": "^4.20.3",
     "typescript": "^5.8.3"
   },
   "dependencies": {
+    "@prisma/client": "^6.13.0",
     "cors": "^2.8.5",
     "express": "^5.1.0"
   }
