@@ -1,7 +1,7 @@
 
 # 🕹️ DIO Node + Express API – Esports Teams & Players
 
-<img src="https://github.com/EwertonSolitto/dio-node-express-api-esports/blob/main/assets/preview.png" alt="API Preview" />
+<img src="https://github.com/EwertonSolitto/dio-node-express-api-esports/blob/main/asset/preview.png" alt="API Preview" />
 
 ## 📝 About
 
@@ -101,7 +101,7 @@ npm run prisma-migrate
 6. 🌱 Seed initial data
 
 ```bash
-npx tsx prisma/data/seed.ts
+npm run prisma-seed
 ```
 
 7. ▶️ Start development server
